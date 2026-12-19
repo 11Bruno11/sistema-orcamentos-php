@@ -15,23 +15,28 @@ Sistema interno demonstrativo para pequena empresa sair da planilha: login, dash
 
 ## Tecnologias
 
-PHP 8 (sem framework, de propósito: mostra a base) · MySQL 8 via PDO · JavaScript · jQuery (CDN, com fallback) · HTML · CSS · Docker Compose para o banco local
+PHP 8 (sem framework, de propósito: mostra a base) · MySQL 8 via PDO · JavaScript · jQuery (CDN, com fallback) · HTML · CSS · Docker Compose para PHP/Apache + MySQL
 
 ## Como rodar
 
-Pré-requisitos: PHP 8.1+ com extensão `pdo_mysql` e MySQL 8 (local ou via Docker).
+### Opção 1 — Docker completo (PHP + MySQL)
+
+Pré-requisito: Docker Desktop.
 
 ```bash
-# 1. Configuração
+docker compose up -d --build
+docker compose exec app php bin/instalar.php
+```
+
+Abra http://localhost:8000
+
+### Opção 2 — PHP local + MySQL
+
+Pré-requisitos: PHP 8.1+ com extensão `pdo_mysql` e MySQL 8.
+
+```bash
 cp .env.example .env        # ajuste usuário e senha do banco
-
-# 2. Banco de dados (opção Docker)
-docker compose up -d
-
-# 3. Tabelas, dados fictícios e usuário de demonstração
 php bin/instalar.php
-
-# 4. Servidor local
 php -S localhost:8000 -t public
 ```
 
@@ -81,5 +86,4 @@ php tests/smoke.php
 
 ## Telas
 
-<!-- TODO Bruno: adicionar capturas reais (dashboard, clientes, orçamentos) após rodar localmente, antes de divulgar. -->
-_Capturas de tela entram aqui após a primeira execução local aprovada._
+_Validado localmente com Docker em 19/12/2026: login, dashboard, clientes, orçamentos e cadastro de cliente. Capturas de tela entram aqui na próxima atualização._

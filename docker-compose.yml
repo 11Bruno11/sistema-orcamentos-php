@@ -1,6 +1,26 @@
-# MySQL para desenvolvimento local do sistema demonstrativo.
-# Uso: docker compose up -d  (depois rode php bin/instalar.php)
+# Sistema demonstrativo completo: PHP/Apache + MySQL.
+# Uso: docker compose up -d --build
+# Depois: docker compose exec app php bin/instalar.php
+# Abra http://localhost:8000
 services:
+  app:
+    build: .
+    container_name: sistema-orcamentos-app
+    restart: unless-stopped
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: sistema_orcamentos
+      DB_USER: orcamentos
+      DB_PASS: troque-esta-senha
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+
   mysql:
     image: mysql:8.0
     container_name: sistema-orcamentos-mysql
