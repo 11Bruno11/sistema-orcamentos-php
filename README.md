@@ -92,4 +92,4 @@ php tests/smoke.php
 
 ## Telas
 
-_Validado localmente com Docker em 19/12/2026: login, dashboard, clientes, orçamentos e cadastro de cliente. Capturas de tela entram aqui na próxima atualização._
+Validado localmente com Docker: login, dashboard, clientes, orçamentos e cadastro de cliente. Para ver as telas funcionando, abra a [demo ao vivo](https://demo-sistema-orcamentos.vercel.app).
