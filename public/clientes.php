@@ -75,7 +75,9 @@ require dirname(__DIR__) . '/views/cabecalho.php';
             <td>
               <div class="acoes-linha">
                 <a class="botao botao-secundario botao-pequeno" href="cliente-form.php?id=<?= (int) $cliente['id'] ?>">Editar</a>
-                <form method="post" data-confirmar="Excluir este cliente e os orçamentos dele?">
+                <form method="post" data-confirmar="<?= (int) $cliente['total_orcamentos'] > 0
+                    ? 'Excluir ' . e($cliente['nome']) . '? Ele tem ' . (int) $cliente['total_orcamentos'] . ' orçamento(s), que também serão excluídos. Essa ação não tem volta.'
+                    : 'Excluir ' . e($cliente['nome']) . '? Essa ação não tem volta.' ?>">
                   <?= csrfCampo() ?>
                   <input type="hidden" name="acao" value="excluir">
                   <input type="hidden" name="id" value="<?= (int) $cliente['id'] ?>">

@@ -94,7 +94,7 @@ require dirname(__DIR__) . '/views/cabecalho.php';
     <div>
       <label for="telefone">Telefone / WhatsApp</label>
       <input type="tel" id="telefone" name="telefone" maxlength="30"
-             value="<?= e($dados['telefone']) ?>" placeholder="(31) 90000-0000">
+             value="<?= e($dados['telefone']) ?>" placeholder="(31) 99999-0000" inputmode="numeric" autocomplete="off" data-campo-telefone>
     </div>
   </div>
 

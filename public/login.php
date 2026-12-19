@@ -49,11 +49,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
            value="<?= e($email) ?>" placeholder="voce@empresa.com.br">
 
     <label for="senha">Senha</label>
-    <input type="password" id="senha" name="senha" required autocomplete="current-password"
-           placeholder="Sua senha">
+    <span class="campo-senha">
+      <input type="password" id="senha" name="senha" required autocomplete="current-password"
+             placeholder="Sua senha">
+      <button class="btn-olho" type="button" data-ver-senha="senha" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path class="risco" d="M4 4l16 16"/></svg></button>
+    </span>
 
     <button type="submit" class="botao botao-principal botao-bloco">Entrar no sistema</button>
   </form>
 </main>
+<script src="assets/js/app.js"></script>
 </body>
 </html>

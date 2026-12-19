@@ -35,7 +35,7 @@ if ($id) {
 /** Aceita "1.800,00", "1800,00" ou "1800.00" e devolve float ou null. */
 function valorParaFloat(string $texto): ?float
 {
-    $texto = trim(str_replace(['R$', ' '], '', $texto));
+    $texto = trim(str_replace(['R$', ' ', "\u{00A0}"], '', $texto));
     if ($texto === '') {
         return null;
     }
@@ -145,8 +145,8 @@ require dirname(__DIR__) . '/views/cabecalho.php';
   <div class="grade-2">
     <div>
       <label for="valor">Valor (R$) *</label>
-      <input type="text" id="valor" name="valor" required inputmode="decimal"
-             value="<?= e($dados['valor']) ?>" placeholder="1.800,00" data-campo-valor>
+      <input type="text" id="valor" name="valor" required inputmode="numeric" autocomplete="off"
+             value="<?= e($dados['valor']) ?>" placeholder="R$ 0,00" data-campo-valor>
       <?php if (isset($erros['valor'])): ?><p class="erro-campo"><?= e($erros['valor']) ?></p><?php endif; ?>
     </div>
     <div>
