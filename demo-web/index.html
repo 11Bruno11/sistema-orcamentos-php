@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrçaPro — Sistema de Orçamentos · Demo de Bruno Henrique</title>
+<meta name="description" content="Demo interativa do sistema de orçamentos de Bruno Henrique: dashboard com gráficos, funil de orçamentos, clientes e pipeline. Dados fictícios.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2342'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23a3e635' text-anchor='middle'%3EBH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="aviso-demo">Demo interativa · dados fictícios salvos só no seu aparelho · versão real em <strong>PHP + MySQL</strong> — <a href="https://github.com/11Bruno11/sistema-orcamentos-php" target="_blank" rel="noopener">código no GitHub</a> · <a href="https://portfolio-bruno-pied.vercel.app" target="_blank" rel="noopener">portfólio do Bruno</a></p>
+
+<!-- LOGIN -->
+<section class="tela-login" id="tela-login">
+  <div class="login-grade">
+    <div class="login-apresentacao">
+      <span class="marca-simbolo grande" aria-hidden="true">BH</span>
+      <h1>Orçamento aprovado,<br><span>sem planilha.</span></h1>
+      <p>Dashboard, funil de propostas e clientes em um sistema só — feito para pequena empresa que vende por orçamento.</p>
+      <ul class="login-beneficios">
+        <li>Funil visual: aberto → enviado → aprovado</li>
+        <li>Valor em aberto e taxa de aprovação em tempo real</li>
+        <li>Busca, filtro e cadastro em segundos</li>
+      </ul>
+    </div>
+    <form class="cartao-login" id="form-login">
+      <h2>Entrar na demo</h2>
+      <p class="sub">Usuário de demonstração já preenchido. É só entrar e testar.</p>
+      <label>E-mail<input type="email" id="login-email" value="demo@exemplo.com" autocomplete="username" required></label>
+      <label>Senha<span class="campo-senha"><input type="password" id="login-senha" value="demo1234" autocomplete="current-password" required><button class="btn-olho" type="button" data-ver-senha="login-senha" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/><path class="risco" d="M4 4l16 16"/></svg></button></span></label>
+      <p class="erro" id="login-erro" hidden>E-mail ou senha da demo incorretos. Use demo@exemplo.com / demo1234.</p>
+      <button class="botao botao-principal" type="submit">Entrar e testar →</button>
+      <p class="nota">Projeto demonstrativo de Bruno Henrique · PHP · MySQL · JavaScript</p>
+    </form>
+  </div>
+</section>
+
+<!-- APP -->
+<div class="app" id="app" hidden>
+  <aside class="lateral">
+    <div class="marca"><span class="marca-simbolo" aria-hidden="true">BH</span><span>OrçaPro<small>sistema de orçamentos</small></span></div>
+    <nav aria-label="Seções do sistema">
+      <button class="nav-item ativo" data-secao="dashboard" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg>Dashboard</button>
+      <button class="nav-item" data-secao="funil" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v10h-4zM16 5h4v7h-4z"/></svg>Funil de orçamentos</button>
+      <button class="nav-item" data-secao="orcamentos" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg>Orçamentos</button>
+      <button class="nav-item" data-secao="relatorios" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Relatórios</button>
+      <button class="nav-item" data-secao="clientes" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.5a3.5 3.5 0 0 1 0 6.6M18.5 14.8c1.6.8 2.5 2.4 2.5 5.2"/></svg>Clientes</button>
+    </nav>
+    <div class="lateral-cartao">
+      <strong>Precisa de um sistema assim?</strong>
+      <p>Escopo fechado, preço e prazo antes de começar.</p>
+      <a href="https://wa.me/5531971511486?text=Ol%C3%A1%20Bruno%2C%20vi%20a%20demo%20do%20sistema%20de%20or%C3%A7amentos%20e%20quero%20um%20parecido." target="_blank" rel="noopener">Falar com o Bruno →</a>
+    </div>
+    <div class="lateral-rodape">
+      <button class="nav-item" id="btn-reset" type="button">Restaurar dados da demo</button>
+      <button class="nav-item" id="btn-sair" type="button">Sair</button>
+    </div>
+  </aside>
+
+  <div class="area">
+    <header class="topbar">
+      <div class="busca-global">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="busca-global" type="search" placeholder="Buscar cliente ou orçamento…" aria-label="Buscar cliente ou orçamento">
+      </div>
+      <button class="botao botao-principal botao-topo" id="btn-novo-orcamento" type="button">+ Novo orçamento</button>
+      <div class="usuario"><span class="avatar">D</span><span>Demo<small>demo@exemplo.com</small></span></div>
+    </header>
+
+    <main class="conteudo">
+      <!-- DASHBOARD: só o mês atual e o que é recente -->
+      <section class="secao ativa" id="secao-dashboard">
+        <div class="secao-topo"><div><h2>Boa tarde, Demo</h2><p class="sub" id="dashboard-sub">Resumo do mês atual.</p></div>
+        <span class="selo-ao-vivo"><span class="ponto-vivo"></span> Atualiza em tempo real</span></div>
+
+        <div class="cards">
+          <article class="card kpi"><div class="kpi-topo"><span class="kpi-icone lima">R$</span><span class="tendencia alta">em negociação agora</span></div><p>Valor em aberto</p><strong id="kpi-valor">R$ 0</strong><small class="kpi-nota" id="kpi-valor-nota"></small></article>
+          <article class="card kpi"><div class="kpi-topo"><span class="kpi-icone azul">◈</span><span class="tendencia">aguardando retorno</span></div><p>Orçamentos abertos</p><strong id="kpi-abertos">0</strong><small class="kpi-nota" id="kpi-abertos-nota"></small></article>
+          <article class="card kpi"><div class="kpi-topo"><span class="kpi-icone verde">✓</span><span class="tendencia alta" id="kpi-taxa">taxa de aprovação do mês</span></div><p>Aprovados no mês</p><strong id="kpi-aprovados">0</strong><small class="kpi-nota" id="kpi-aprovados-nota"></small></article>
+          <article class="card kpi"><div class="kpi-topo"><span class="kpi-icone roxo">◎</span><span class="tendencia">criados neste mês</span></div><p>Novos no mês</p><strong id="kpi-novos">0</strong><small class="kpi-nota" id="kpi-novos-nota"></small></article>
+        </div>
+
+        <div class="grade-2">
+          <article class="card painel">
+            <div class="painel-topo"><div><h3>Orçamentos por status</h3><p class="sub">Passe o mouse numa cor para ver o que ela é</p></div></div>
+            <div class="donut-wrap">
+              <svg class="donut" id="donut-status" viewBox="0 0 120 120" role="img" aria-label="Gráfico de rosca dos orçamentos por status">
+                <circle class="donut-fundo" cx="60" cy="60" r="48"></circle>
+                <circle class="donut-parte parte-aberto" data-status="Aberto" cx="60" cy="60" r="48"></circle>
+                <circle class="donut-parte parte-enviado" data-status="Enviado" cx="60" cy="60" r="48"></circle>
+                <circle class="donut-parte parte-aprovado" data-status="Aprovado" cx="60" cy="60" r="48"></circle>
+                <circle class="donut-parte parte-recusado" data-status="Recusado" cx="60" cy="60" r="48"></circle>
+              </svg>
+              <div class="donut-centro"><strong id="donut-total">0</strong><small id="donut-centro-rotulo">orçamentos</small></div>
+            </div>
+            <ul class="legenda" id="legenda-status"></ul>
+          </article>
+          <article class="card painel">
+            <div class="painel-topo"><div><h3>Precisam de atenção</h3><p class="sub">Abertos e enviados esperando retorno</p></div>
+            <button class="btn-mini" data-ir="funil" type="button">Abrir funil →</button></div>
+            <div id="lista-atencao" class="lista-atencao"></div>
+          </article>
+        </div>
+
+        <article class="card painel">
+          <div class="painel-topo"><div><h3>Orçamentos recentes</h3><p class="sub">Os últimos criados, do mais novo para o mais antigo</p></div>
+          <button class="btn-mini" data-ir="relatorios" type="button">Histórico completo →</button></div>
+          <div class="tabela-wrap"><table><thead><tr><th>Orçamento</th><th>Cliente</th><th>Data</th><th>Valor</th><th>Status</th><th></th></tr></thead><tbody id="tbody-recentes"></tbody></table></div>
+        </article>
+      </section>
+
+      <!-- FUNIL -->
+      <section class="secao" id="secao-funil">
+        <div class="secao-topo"><div><h2>Funil de orçamentos</h2><p class="sub">Arraste o cartão para mudar de etapa — ou use as setas no cartão.</p></div>
+        <button class="botao botao-principal" data-novo-orcamento type="button">+ Novo orçamento</button></div>
+        <div class="kanban" id="kanban"></div>
+      </section>
+
+      <!-- ORÇAMENTOS -->
+      <section class="secao" id="secao-orcamentos">
+        <div class="secao-topo"><div><h2>Orçamentos</h2><p class="sub">Todas as propostas, com filtro por status.</p></div>
+        <div class="acoes-topo">
+          <select id="filtro-status" aria-label="Filtrar por status"><option value="">Todos os status</option><option>Aberto</option><option>Enviado</option><option>Aprovado</option><option>Recusado</option></select>
+          <button class="botao botao-principal" data-novo-orcamento type="button">+ Novo orçamento</button>
+        </div></div>
+        <article class="card painel"><div class="tabela-wrap"><table><thead><tr><th>Orçamento</th><th>Cliente</th><th>Valor</th><th>Status</th><th></th></tr></thead><tbody id="tbody-orcamentos"></tbody></table></div></article>
+      </section>
+
+      <!-- RELATÓRIOS: histórico completo -->
+      <section class="secao" id="secao-relatorios">
+        <div class="secao-topo"><div><h2>Relatórios</h2><p class="sub">Histórico completo de todos os orçamentos, mês a mês.</p></div>
+        <button class="botao botao-secundario" id="btn-exportar" type="button">Exportar CSV</button></div>
+
+        <div class="cards">
+          <article class="card kpi"><p>Total no histórico</p><strong id="rel-total">0</strong><small class="kpi-nota">orçamentos criados</small></article>
+          <article class="card kpi"><p>Valor aprovado total</p><strong id="rel-valor-aprovado">R$ 0</strong><small class="kpi-nota" id="rel-aprovados-nota"></small></article>
+          <article class="card kpi"><p>Taxa de aprovação geral</p><strong id="rel-taxa">—</strong><small class="kpi-nota">aprovados sobre fechados</small></article>
+          <article class="card kpi"><p>Ticket médio aprovado</p><strong id="rel-ticket">R$ 0</strong><small class="kpi-nota">por orçamento aprovado</small></article>
+        </div>
+
+        <article class="card painel">
+          <div class="painel-topo"><div><h3>Valor aprovado por mês</h3><p class="sub">Últimos 6 meses · passe o mouse numa barra</p></div><span class="selo" id="grafico-total"></span></div>
+          <div class="grafico" id="grafico-barras" role="img" aria-label="Gráfico de barras do valor aprovado por mês"></div>
+        </article>
+
+        <article class="card painel">
+          <div class="painel-topo"><div><h3>Resumo mês a mês</h3><p class="sub">Criados, aprovados, recusados e valor aprovado</p></div></div>
+          <div class="tabela-wrap"><table><thead><tr><th>Mês</th><th>Criados</th><th>Aprovados</th><th>Recusados</th><th>Valor aprovado</th><th>Taxa</th></tr></thead>
+          <tbody id="tbody-relatorio"></tbody><tfoot id="relatorio-total"></tfoot></table></div>
+        </article>
+
+        <article class="card painel">
+          <div class="painel-topo"><div><h3>Histórico completo</h3><p class="sub" id="historico-resumo">Todos os orçamentos já criados</p></div>
+          <div class="acoes-topo">
+            <select id="filtro-periodo" aria-label="Filtrar por período">
+              <option value="todos">Todo o histórico</option>
+              <option value="mes">Mês atual</option>
+              <option value="3">Últimos 3 meses</option>
+              <option value="6">Últimos 6 meses</option>
+            </select>
+            <select id="filtro-status-rel" aria-label="Filtrar por status">
+              <option value="">Todos os status</option><option>Aberto</option><option>Enviado</option><option>Aprovado</option><option>Recusado</option>
+            </select>
+          </div></div>
+          <div class="tabela-wrap"><table><thead><tr><th>Data</th><th>Orçamento</th><th>Cliente</th><th>Valor</th><th>Status</th></tr></thead>
+          <tbody id="tbody-historico"></tbody><tfoot id="historico-total"></tfoot></table></div>
+        </article>
+      </section>
+
+      <!-- CLIENTES -->
+      <section class="secao" id="secao-clientes">
+        <div class="secao-topo"><div><h2>Clientes</h2><p class="sub" id="clientes-resumo">Quem já pediu orçamento com você.</p></div>
+        <button class="botao botao-principal" id="btn-novo-cliente" type="button">+ Novo cliente</button></div>
+        <div class="clientes-grade" id="clientes-grade"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-fundo" id="modal-fundo" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-topo"><h3 id="modal-titulo">Novo orçamento</h3><button class="btn-fechar" id="modal-fechar" type="button" aria-label="Fechar">×</button></div>
+    <form id="form-orcamento" class="form-modal">
+      <label>Cliente<select id="orc-cliente" required></select></label>
+      <label>Descrição do serviço<input id="orc-descricao" placeholder="Ex.: Box de vidro temperado 8mm" required maxlength="120"></label>
+      <label>Valor<input id="orc-valor" type="text" inputmode="numeric" autocomplete="off" placeholder="R$ 0,00" data-campo-valor required></label>
+      <button class="botao botao-principal" type="submit">Criar orçamento</button>
+    </form>
+    <form id="form-cliente" class="form-modal" hidden>
+      <label>Nome do cliente<input id="cliente-nome" placeholder="Ex.: Vidraçaria Central" required maxlength="80"></label>
+      <label>Telefone / WhatsApp<input id="cliente-telefone" type="tel" inputmode="numeric" autocomplete="off" placeholder="(31) 99999-0000" maxlength="15" data-campo-telefone></label>
+      <button class="botao botao-principal" type="submit">Cadastrar cliente</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-fundo" id="confirm-fundo" hidden>
+  <div class="modal modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-titulo" aria-describedby="confirm-texto">
+    <div class="confirm-icone" aria-hidden="true">!</div>
+    <h3 id="confirm-titulo">Tem certeza?</h3>
+    <p id="confirm-texto"></p>
+    <div class="confirm-acoes">
+      <button class="botao botao-secundario" id="confirm-cancelar" type="button">Cancelar</button>
+      <button class="botao botao-perigo" id="confirm-excluir" type="button">Excluir</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js" defer></script>
+  <div class="tooltip-grafico" id="tooltip-grafico" hidden role="tooltip"></div>
+</body>
+</html>
