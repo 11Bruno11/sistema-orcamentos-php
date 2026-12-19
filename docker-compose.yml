@@ -1,0 +1,24 @@
+# MySQL para desenvolvimento local do sistema demonstrativo.
+# Uso: docker compose up -d  (depois rode php bin/instalar.php)
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: sistema-orcamentos-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: sistema_orcamentos
+      MYSQL_USER: orcamentos
+      MYSQL_PASSWORD: troque-esta-senha
+      MYSQL_ROOT_PASSWORD: root-local-apenas
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-dados:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  mysql-dados:
