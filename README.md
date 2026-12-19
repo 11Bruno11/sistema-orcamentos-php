@@ -1,4 +1,8 @@
-# Sistema de Orçamentos — PHP / MySQL / JavaScript
+# Sistema de Orçamentos — OrçaPro
+
+### ▶ [Abrir a demo ao vivo](https://demo-sistema-orcamentos.vercel.app) · [Portfólio do Bruno](https://portfolio-bruno-pied.vercel.app)
+
+**Demo ao vivo:** https://demo-sistema-orcamentos.vercel.app — versão interativa no navegador (dados fictícios, login demo@exemplo.com / demo1234) para testar sem instalar. A versão real é este código PHP + MySQL; a demo fica em `demo-web/`. — PHP / MySQL / JavaScript
 
 Sistema interno demonstrativo para pequena empresa sair da planilha: login, dashboard com indicadores, cadastro de clientes e orçamentos com status, validade e busca.
 
@@ -7,7 +11,9 @@ Sistema interno demonstrativo para pequena empresa sair da planilha: login, dash
 ## O que ele faz
 
 - **Login** com sessão segura e senha com `password_hash` / `password_verify`
-- **Dashboard**: total de clientes e orçamentos, valor aprovado/concluído, valor em aberto, orçamentos por status, vencendo em 7 dias e recentes
+- **Dashboard do mês atual**: valor em aberto, aprovados e novos no mês, orçamentos por status (mouse na cor mostra o que é), bloco de atenção e recentes
+- **Relatórios em aba própria**: totais gerais, gráfico e tabela dos últimos 6 meses e histórico completo de todos os orçamentos com filtro por período/status e exportação CSV
+- **Demo interativa** (`demo-web/`): máscara de valor, telefone e senha com olho, confirmação de exclusão avisando quantos orçamentos somem junto, modal que reabre limpo — coberta por 85 testes automatizados em `tests/demo-funcionalidade.js`
 - **Clientes**: cadastrar, editar, excluir e buscar por nome, e-mail, telefone ou cidade
 - **Orçamentos**: cadastrar, editar, excluir, buscar por título/cliente e filtrar por status (rascunho, enviado, aprovado, recusado, concluído)
 - **Valor em reais**: aceita `1.800,00`, `1800,00` ou `1800.00`
