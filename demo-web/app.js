@@ -4,7 +4,7 @@
   "use strict";
   var CHAVE = "demo-orcamentos-bruno-v3";
   var STATUS = ["Aberto", "Enviado", "Aprovado", "Recusado"];
-  var CORES = { Aberto: "#3b82f6", Enviado: "#f59e0b", Aprovado: "#22c55e", Recusado: "#ef4444" };
+  var CORES = { Aberto: "#38bdf8", Enviado: "#fbbf24", Aprovado: "#34d399", Recusado: "#fb7185" };
   var dataMesesAtras = function (meses, dia) {
     var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - meses);
     d.setDate(Math.min(dia || 10, 28));
@@ -244,9 +244,48 @@
     salvar();
   }
 
+
+  // Contagem animada dos KPIs ao entrar na seção. O render() já escreveu o
+  // valor final no textContent; a animação só roda nos frames seguintes
+  // (requestAnimationFrame) e sempre termina no valor exato original.
+  function animarNumeros(secao) {
+    var ids = secao === "dashboard" ? ["kpi-valor", "kpi-abertos", "kpi-aprovados", "kpi-novos"]
+      : secao === "relatorios" ? ["rel-total", "rel-valor-aprovado", "rel-taxa", "rel-ticket"] : [];
+    if (!ids.length || !window.requestAnimationFrame) return;
+    ids.forEach(function (id) {
+      var el = $(id); if (!el) return;
+      var final = el.textContent.trim(), alvo = null, formatar = null;
+      if (final.indexOf("R$") === 0) {
+        alvo = parseFloat(final.replace(/[^0-9,]/g, "").replace(",", "."));
+        formatar = function (v) { return moeda(v); };
+      } else if (/^\d+%$/.test(final)) {
+        alvo = parseInt(final, 10);
+        formatar = function (v) { return Math.round(v) + "%"; };
+      } else if (/^\d+$/.test(final)) {
+        alvo = parseInt(final, 10);
+        formatar = function (v) { return String(Math.round(v)); };
+      }
+      if (alvo === null || !isFinite(alvo) || alvo === 0) return;
+      var token = (el._animToken = (el._animToken || 0) + 1), inicio = null, duracao = 700;
+      var passo = function (agora) {
+        if (el._animToken !== token) return;
+        if (inicio === null) inicio = agora;
+        var t = Math.min(1, (agora - inicio) / duracao), suave = 1 - Math.pow(1 - t, 3);
+        el.textContent = t < 1 ? formatar(alvo * suave) : final;
+        if (t < 1) window.requestAnimationFrame(passo);
+      };
+      window.requestAnimationFrame(passo);
+    });
+  }
   function irPara(secao) {
+    document.body.dataset.secao = secao;
     document.querySelectorAll(".nav-item[data-secao]").forEach(function (b) { b.classList.toggle("ativo", b.dataset.secao === secao); });
     document.querySelectorAll(".secao").forEach(function (s) { s.classList.toggle("ativa", s.id === "secao-" + secao); });
+    animarNumeros(secao);
+    var ativo = document.querySelector(".nav-item.ativo[data-secao]");
+    if (ativo && typeof ativo.scrollIntoView === "function") {
+      try { ativo.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" }); } catch (e) {}
+    }
   }
   function limparFormularios() { $("form-orcamento").reset(); $("form-cliente").reset(); }
   function abrirModal(tipo, clienteId) {
@@ -342,10 +381,10 @@
   $("form-login").addEventListener("submit", function (ev) {
     ev.preventDefault();
     if ($("login-email").value.trim() === "demo@exemplo.com" && $("login-senha").value === "demo1234") {
-      $("tela-login").hidden = true; $("app").hidden = false; render(); toast("Bem-vindo à demo do OrçaPro");
+      $("tela-login").hidden = true; $("app").hidden = false; document.body.dataset.secao = "dashboard"; render(); animarNumeros("dashboard"); toast("Bem-vindo à demo do OrçaPro");
     } else { $("login-erro").hidden = false; }
   });
-  $("btn-sair").addEventListener("click", function () { $("app").hidden = true; $("tela-login").hidden = false; });
+  $("btn-sair").addEventListener("click", function () { $("app").hidden = true; $("tela-login").hidden = false; document.body.dataset.secao = "login"; });
   $("btn-reset").addEventListener("click", function () { dados = clonar(SEED); render(); toast("Dados da demo restaurados"); });
   document.querySelectorAll(".nav-item[data-secao]").forEach(function (btn) {
     btn.addEventListener("click", function () { irPara(btn.dataset.secao); });

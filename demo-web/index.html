@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OrçaPro — Sistema de Orçamentos · Demo de Bruno Henrique</title>
 <meta name="description" content="Demo interativa do sistema de orçamentos de Bruno Henrique: dashboard com gráficos, funil de orçamentos, clientes e pipeline. Dados fictícios.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2342'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23a3e635' text-anchor='middle'%3EBH%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c3aed'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EBH%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-secao="login">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <p class="aviso-demo">Demo interativa · dados fictícios salvos só no seu aparelho · versão real em <strong>PHP + MySQL</strong> — <a href="https://github.com/11Bruno11/sistema-orcamentos-php" target="_blank" rel="noopener">código no GitHub</a> · <a href="https://portfolio-bruno-pied.vercel.app" target="_blank" rel="noopener">portfólio do Bruno</a></p>
 
 <!-- LOGIN -->
 <section class="tela-login" id="tela-login">
   <div class="login-grade">
     <div class="login-apresentacao">
-      <span class="marca-simbolo grande" aria-hidden="true">BH</span>
+      <span class="marca-simbolo grande" aria-hidden="true">BH</span><span class="selo-pro">PRO</span>
       <h1>Orçamento aprovado,<br><span>sem planilha.</span></h1>
       <p>Dashboard, funil de propostas e clientes em um sistema só — feito para pequena empresa que vende por orçamento.</p>
       <ul class="login-beneficios">
@@ -39,7 +40,7 @@
 <!-- APP -->
 <div class="app" id="app" hidden>
   <aside class="lateral">
-    <div class="marca"><span class="marca-simbolo" aria-hidden="true">BH</span><span>OrçaPro<small>sistema de orçamentos</small></span></div>
+    <div class="marca"><span class="marca-simbolo" aria-hidden="true">BH</span><span>OrçaPro<span class="selo-pro">PRO</span><small>sistema de orçamentos</small></span></div>
     <nav aria-label="Seções do sistema">
       <button class="nav-item ativo" data-secao="dashboard" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg>Dashboard</button>
       <button class="nav-item" data-secao="funil" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v10h-4zM16 5h4v7h-4z"/></svg>Funil de orçamentos</button>
@@ -52,7 +53,7 @@
       <p>Escopo fechado, preço e prazo antes de começar.</p>
       <a href="https://wa.me/5531971511486?text=Ol%C3%A1%20Bruno%2C%20vi%20a%20demo%20do%20sistema%20de%20or%C3%A7amentos%20e%20quero%20um%20parecido." target="_blank" rel="noopener">Falar com o Bruno →</a>
     </div>
-    <div class="lateral-rodape">
+    <div class="lateral-rodape"><div class="lateral-usuario"><span class="avatar">D</span><span>Demo<small>demo@exemplo.com</small></span></div>
       <button class="nav-item" id="btn-reset" type="button">Restaurar dados da demo</button>
       <button class="nav-item" id="btn-sair" type="button">Sair</button>
     </div>
@@ -75,10 +76,10 @@
         <span class="selo-ao-vivo"><span class="ponto-vivo"></span> Atualiza em tempo real</span></div>
 
         <div class="cards">
-          <article class="card kpi"><div class="kpi-topo"><span class="kpi-icone lima">R$</span><span class="tendencia alta">em negociação agora</span></div><p>Valor em aberto</p><strong id="kpi-valor">R$ 0</strong><small class="kpi-nota" id="kpi-valor-nota"></small></article>
-          <article class="card kpi"><div class="kpi-topo"><span class="kpi-icone azul">◈</span><span class="tendencia">aguardando retorno</span></div><p>Orçamentos abertos</p><strong id="kpi-abertos">0</strong><small class="kpi-nota" id="kpi-abertos-nota"></small></article>
-          <article class="card kpi"><div class="kpi-topo"><span class="kpi-icone verde">✓</span><span class="tendencia alta" id="kpi-taxa">taxa de aprovação do mês</span></div><p>Aprovados no mês</p><strong id="kpi-aprovados">0</strong><small class="kpi-nota" id="kpi-aprovados-nota"></small></article>
-          <article class="card kpi"><div class="kpi-topo"><span class="kpi-icone roxo">◎</span><span class="tendencia">criados neste mês</span></div><p>Novos no mês</p><strong id="kpi-novos">0</strong><small class="kpi-nota" id="kpi-novos-nota"></small></article>
+          <article class="card kpi"><div class="kpi-topo"><span class="kpi-icone lima">R$</span><span class="tendencia alta">em negociação agora</span></div><p>Valor em aberto</p><strong id="kpi-valor">R$ 0</strong><svg class="kpi-mini m-lima" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area-spark" d="M0 30 L20 24 L40 27 L60 16 L80 19 L100 9 L120 12 L120 36 L0 36Z"/><path class="linha" d="M0 30 L20 24 L40 27 L60 16 L80 19 L100 9 L120 12"/></svg><small class="kpi-nota" id="kpi-valor-nota"></small></article>
+          <article class="card kpi"><div class="kpi-topo"><span class="kpi-icone azul">◈</span><span class="tendencia">aguardando retorno</span></div><p>Orçamentos abertos</p><strong id="kpi-abertos">0</strong><svg class="kpi-mini m-azul" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area-spark" d="M0 26 L20 28 L40 20 L60 23 L80 14 L100 17 L120 8 L120 36 L0 36Z"/><path class="linha" d="M0 26 L20 28 L40 20 L60 23 L80 14 L100 17 L120 8"/></svg><small class="kpi-nota" id="kpi-abertos-nota"></small></article>
+          <article class="card kpi"><div class="kpi-topo"><span class="kpi-icone verde">✓</span><span class="tendencia alta" id="kpi-taxa">taxa de aprovação do mês</span></div><p>Aprovados no mês</p><strong id="kpi-aprovados">0</strong><svg class="kpi-mini m-verde" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area-spark" d="M0 32 L20 26 L40 28 L60 18 L80 20 L100 10 L120 6 L120 36 L0 36Z"/><path class="linha" d="M0 32 L20 26 L40 28 L60 18 L80 20 L100 10 L120 6"/></svg><small class="kpi-nota" id="kpi-aprovados-nota"></small></article>
+          <article class="card kpi"><div class="kpi-topo"><span class="kpi-icone roxo">◎</span><span class="tendencia">criados neste mês</span></div><p>Novos no mês</p><strong id="kpi-novos">0</strong><svg class="kpi-mini m-roxo" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area-spark" d="M0 24 L20 18 L40 24 L60 12 L80 16 L100 8 L120 14 L120 36 L0 36Z"/><path class="linha" d="M0 24 L20 18 L40 24 L60 12 L80 16 L100 8 L120 14"/></svg><small class="kpi-nota" id="kpi-novos-nota"></small></article>
         </div>
 
         <div class="grade-2">
@@ -86,6 +87,12 @@
             <div class="painel-topo"><div><h3>Orçamentos por status</h3><p class="sub">Passe o mouse numa cor para ver o que ela é</p></div></div>
             <div class="donut-wrap">
               <svg class="donut" id="donut-status" viewBox="0 0 120 120" role="img" aria-label="Gráfico de rosca dos orçamentos por status">
+                <defs>
+                  <linearGradient id="grad-aberto" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+                  <linearGradient id="grad-enviado" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+                  <linearGradient id="grad-aprovado" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#059669"/></linearGradient>
+                  <linearGradient id="grad-recusado" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset="1" stop-color="#e11d48"/></linearGradient>
+                </defs>
                 <circle class="donut-fundo" cx="60" cy="60" r="48"></circle>
                 <circle class="donut-parte parte-aberto" data-status="Aberto" cx="60" cy="60" r="48"></circle>
                 <circle class="donut-parte parte-enviado" data-status="Enviado" cx="60" cy="60" r="48"></circle>
@@ -133,10 +140,10 @@
         <button class="botao botao-secundario" id="btn-exportar" type="button">Exportar CSV</button></div>
 
         <div class="cards">
-          <article class="card kpi"><p>Total no histórico</p><strong id="rel-total">0</strong><small class="kpi-nota">orçamentos criados</small></article>
-          <article class="card kpi"><p>Valor aprovado total</p><strong id="rel-valor-aprovado">R$ 0</strong><small class="kpi-nota" id="rel-aprovados-nota"></small></article>
-          <article class="card kpi"><p>Taxa de aprovação geral</p><strong id="rel-taxa">—</strong><small class="kpi-nota">aprovados sobre fechados</small></article>
-          <article class="card kpi"><p>Ticket médio aprovado</p><strong id="rel-ticket">R$ 0</strong><small class="kpi-nota">por orçamento aprovado</small></article>
+          <article class="card kpi"><div class="kpi-topo"><span class="kpi-icone roxo">◎</span><span class="tendencia">desde o início</span></div><p>Total no histórico</p><strong id="rel-total">0</strong><svg class="kpi-mini m-roxo" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area-spark" d="M0 30 L20 25 L40 27 L60 18 L80 15 L100 10 L120 7 L120 36 L0 36Z"/><path class="linha" d="M0 30 L20 25 L40 27 L60 18 L80 15 L100 10 L120 7"/></svg><small class="kpi-nota">orçamentos criados</small></article>
+          <article class="card kpi"><div class="kpi-topo"><span class="kpi-icone verde">R$</span><span class="tendencia alta">fechado até hoje</span></div><p>Valor aprovado total</p><strong id="rel-valor-aprovado">R$ 0</strong><svg class="kpi-mini m-verde" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area-spark" d="M0 31 L20 27 L40 22 L60 24 L80 14 L100 11 L120 6 L120 36 L0 36Z"/><path class="linha" d="M0 31 L20 27 L40 22 L60 24 L80 14 L100 11 L120 6"/></svg><small class="kpi-nota" id="rel-aprovados-nota"></small></article>
+          <article class="card kpi"><div class="kpi-topo"><span class="kpi-icone azul">%</span><span class="tendencia">sobre os fechados</span></div><p>Taxa de aprovação geral</p><strong id="rel-taxa">—</strong><svg class="kpi-mini m-azul" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area-spark" d="M0 22 L20 26 L40 16 L60 20 L80 12 L100 15 L120 9 L120 36 L0 36Z"/><path class="linha" d="M0 22 L20 26 L40 16 L60 20 L80 12 L100 15 L120 9"/></svg><small class="kpi-nota">aprovados sobre fechados</small></article>
+          <article class="card kpi"><div class="kpi-topo"><span class="kpi-icone lima">◆</span><span class="tendencia">por aprovação</span></div><p>Ticket médio aprovado</p><strong id="rel-ticket">R$ 0</strong><svg class="kpi-mini m-lima" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area-spark" d="M0 27 L20 21 L40 25 L60 15 L80 18 L100 11 L120 13 L120 36 L0 36Z"/><path class="linha" d="M0 27 L20 21 L40 25 L60 15 L80 18 L100 11 L120 13"/></svg><small class="kpi-nota">por orçamento aprovado</small></article>
         </div>
 
         <article class="card painel">
